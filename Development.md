@@ -107,6 +107,7 @@ Clients should send `X-Ferry-Client: <platform>/<version> api=1`; an outdated cl
 | `GET /transfers/{id}/files`, `GET /inbox` | files of a relayed transfer; transfers waiting for this device |
 | `GET /admin/stats\|users\|shares\|devices\|audit\|system`, `POST /admin/users`, `PATCH/DELETE /admin/users/{id}`, `POST /admin/shares/{id}/revoke`, `DELETE /admin/shares/{id}`, `DELETE /admin/devices/{id}`, `POST /admin/cleanup` | administration |
 | `GET /admin/audit?q=&user=&action=&before=&since=&limit=&format=csv` | searchable audit log, paged with `before`; `more: true` when older events exist |
+| `GET/PATCH /admin/settings` | settings editable in the web UI (`{key: value}`, `null` resets to default); environment-set keys are `locked`, secrets are never returned |
 | `POST /admin/users/{id}/impersonate\|signout`, `DELETE /admin/users/{id}/identities`, `POST /admin/test-email` | sign in as a user (web, 1 h), sign a user out everywhere, disconnect SSO, SMTP test |
 
 Public routes: `GET /s/{token}`, `POST /s/{token}` (password), `GET /s/{token}/f/{fileId}[?inline=1]`, `GET /s/{token}/zip`,

@@ -2,6 +2,23 @@
 
 Ferry works without any configuration. Change settings only when you need to.
 
+## Two places for settings
+
+**Most settings are changed in the web app: Admin → Settings.** They apply immediately, without restarting Ferry or the Docker container:
+
+| Group | Settings |
+|---|---|
+| General | site name, public address, sign-up, public links |
+| Limits | largest file, storage per user, total storage, largest link, files per link |
+| Email | mail server, port, security (incl. plain relays), username, password, sender, **Send test email** |
+| Single sign-on | issuer, client ID/secret, button label, account creation and matching, allowed domains, admin group, scopes |
+| Short links | Shortr address and API key |
+| Retention | how long expired links and the audit log are kept |
+
+**Server-level settings** — port, data folder, database, TLS certificates, trusted proxies, logging, metrics — are set in the settings file or environment (below) and need a restart.
+
+Every setting in the table above can *also* be given as a `FERRY_…` variable. **A variable set in the environment always wins**: the field then shows as locked in Admin → Settings with the variable name, so a Docker or config-management setup stays in control. Remove the variable (and restart once) to manage that setting in the web app instead. Values saved in the web app are stored in Ferry's database and included in database backups.
+
 ## Where settings live
 
 | How Ferry runs | Where to put settings |
@@ -12,7 +29,7 @@ Ferry works without any configuration. Change settings only when you need to.
 | Service on macOS | `/usr/local/etc/ferry/ferry.env` |
 | Service on Windows | `C:\ProgramData\Ferry\ferry.env` |
 
-The file has one `NAME=value` per line; lines starting with `#` are ignored. After a change, restart Ferry (`docker compose up -d`, or `ferry service restart`).
+The file has one `NAME=value` per line; lines starting with `#` are ignored. After a change, restart Ferry (`docker compose up -d`, or `ferry service restart`). Settings available in **Admin → Settings** don't need the file at all.
 
 Settings can also be given as environment variables, which take priority over the file. `ferry config example` prints a complete example file; `ferry config path` shows which file is in use.
 
@@ -77,7 +94,7 @@ Enables upload notifications, emailing links, and password reset (which also nee
 
 ## Single sign-on (OIDC)
 
-Sign in with Keycloak, Authentik, Authelia, Google, Microsoft Entra ID or any OpenID Connect provider. Full guide with provider walkthroughs: **[Single sign-on](Single-Sign-On)**.
+Sign in with Keycloak, Authentik, Authelia, Google, Microsoft Entra ID or any OpenID Connect provider. Easiest in **Admin → Settings → Single sign-on**; the variables below do the same. Full guide with provider walkthroughs: **[Single sign-on](Single-Sign-On)**.
 
 | Setting | Default | Description |
 |---|---|---|

@@ -94,6 +94,10 @@ Run these on the Ferry machine. With a service install, see [Admin commands](Ins
 
 Run one Ferry per set of data. A single instance comfortably serves a team; for more users, use PostgreSQL and a larger machine. Running several copies behind a load balancer is not supported.
 
+## Server settings
+
+**Admin → Settings** changes the site name, public address, sign-up, limits, email, single sign-on, short links and retention while Ferry runs — no restart. Environment variables still win and show as locked. See [Configuration](Configuration#two-places-for-settings).
+
 ## Monitoring and admin powers
 
 - **Audit log** (Admin → Audit log): every change made through the API is recorded — sign-ins, file and folder changes, links, transfers, settings and all admin actions — with user, IP and time. Search it, filter by user (Users → ⋯ → Activity) and export it as CSV. Entries are kept for `FERRY_AUDIT_RETENTION`.
@@ -101,7 +105,7 @@ Run one Ferry per set of data. A single instance comfortably serves a team; for 
 - **Sign out everywhere**, disable, reset password, turn off two-factor, **disconnect SSO**, change quota or role, delete.
 - **Single sign-on:** users with a connected provider account show an **SSO** chip. Set-up and user matching rules: [Single sign-on](Single-Sign-On).
 - **Links** (Admin → Links): search every link on the server, open its analytics, revoke or delete it.
-- **System → Send test email** checks your SMTP settings and shows the mail server's exact error.
+- **Settings → Email → Send test email** checks your mail settings and shows the mail server's exact error.
 
 ## Link analytics
 
@@ -113,4 +117,4 @@ Users can add their own [Gotify](https://gotify.net) server and application toke
 
 ## URL shortener
 
-Set `FERRY_SHORTENER_URL` and `FERRY_SHORTENER_TOKEN` (a [Shortr](https://github.com/anand34577/shortr) API key with `links:write`) and every new link also gets a short URL, shown and copied by default. Regenerating or deleting a link removes its short URL too; links made earlier get one from Links → ⋯ → Create short link. If the shortener is unreachable, links still work with their full address.
+In **Admin → Settings → Short links** (or with `FERRY_SHORTENER_URL` and `FERRY_SHORTENER_TOKEN`), enter your Shortr address and an API key (a [Shortr](https://github.com/anand34577/shortr) API key with `links:write`) and every new link also gets a short URL, shown and copied by default. Regenerating or deleting a link removes its short URL too; links made earlier get one from Links → ⋯ → Create short link. If the shortener is unreachable, links still work with their full address.

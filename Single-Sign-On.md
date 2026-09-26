@@ -34,22 +34,28 @@ Connecting never merges or moves files — one provider account simply becomes a
    - Flow: **Authorization code** (called "Standard flow" in Keycloak).
    - Redirect URI: **`https://files.example.com/api/v1/auth/oidc/callback`** — your Ferry address followed by `/api/v1/auth/oidc/callback`.
    - Scopes: `openid profile email`.
-2. Add to your Ferry settings (`ferry.env`, Docker environment or `.env`):
+2. In Ferry, open **Admin → Settings**:
+   - under **General**, set **Public address** to the address people use, e.g. `https://files.example.com`;
+   - under **Single sign-on (OIDC)**, copy the **Redirect URI** shown there into your provider, then fill in **Issuer URL**, **Client ID**, **Client secret** and a **Button label** such as `Keycloak`, and **Save**.
+3. That's it — no restart. The sign-in page now shows **Sign in with Keycloak**.
 
-   ```ini
-   FERRY_PUBLIC_URL=https://files.example.com
-   FERRY_OIDC_ISSUER=https://keycloak.example.com/realms/myrealm
-   FERRY_OIDC_CLIENT_ID=ferry
-   FERRY_OIDC_CLIENT_SECRET=paste-the-secret-here
-   FERRY_OIDC_NAME=Keycloak
-   ```
-3. Restart Ferry. The sign-in page now shows **Sign in with Keycloak**.
+Prefer configuration files (Docker, Ansible, …)? The same settings work as environment variables; they then show as locked in Admin → Settings:
 
-> **Always set `FERRY_PUBLIC_URL`** when you use SSO behind a reverse proxy. Ferry builds the redirect URI from it; if it's missing or wrong, the provider rejects the sign-in with *invalid redirect_uri*.
+```ini
+FERRY_PUBLIC_URL=https://files.example.com
+FERRY_OIDC_ISSUER=https://keycloak.example.com/realms/myrealm
+FERRY_OIDC_CLIENT_ID=ferry
+FERRY_OIDC_CLIENT_SECRET=paste-the-secret-here
+FERRY_OIDC_NAME=Keycloak
+```
+
+> **Always set the public address** when Ferry runs behind a reverse proxy. Ferry builds the redirect URI from it; if it's missing or wrong, the provider rejects the sign-in with *invalid redirect_uri*.
 
 ## Settings
 
-| Setting | Default | Description |
+Each row is a field in **Admin → Settings → Single sign-on** and, alternatively, an environment variable.
+
+| Variable | Default | Description |
 |---|---|---|
 | `FERRY_OIDC_ISSUER` | — | The provider's issuer URL. Setting it turns SSO on. Must match the `issuer` in `<issuer>/.well-known/openid-configuration` exactly (watch for trailing slashes, `http` vs `https`, the realm name). |
 | `FERRY_OIDC_CLIENT_ID` | — | Client ID from the provider. Required. |
@@ -79,7 +85,7 @@ Tested flow for Keycloak 20 and newer (the admin console layout below is from Ke
    - **Web origins**: `https://files.example.com`
 5. **Save**, open the **Credentials** tab and copy the **Client secret**.
 
-**2. Configure Ferry**
+**2. Configure Ferry** — in **Admin → Settings → Single sign-on**: Issuer URL `https://keycloak.example.com/realms/myrealm`, Client ID `ferry`, the client secret, button label `Keycloak`. Or as variables:
 
 ```ini
 FERRY_PUBLIC_URL=https://files.example.com
@@ -152,6 +158,7 @@ The sign-in page shows the reason when SSO fails. The server log has the technic
 | Message or symptom | Cause and fix |
 |---|---|
 | Provider shows *Invalid parameter: redirect_uri* / *redirect_uri_mismatch* | The redirect URI registered in the provider doesn't match. It must be exactly `<FERRY_PUBLIC_URL>/api/v1/auth/oidc/callback` — same scheme (`https`), host, port and no trailing slash. Set `FERRY_PUBLIC_URL`. |
+| Settings won't save: "… is set by FERRY_… in the server environment" | That setting comes from an environment variable, which always wins. Change or remove it in `.env` / `ferry.env` and restart once. |
 | "… is not reachable right now" | Ferry can't load `<issuer>/.well-known/openid-configuration`. Check the issuer URL, DNS and firewall from the Ferry machine/container (`curl <issuer>/.well-known/openid-configuration`). Self-signed certificate: use a trusted one, or `FERRY_OIDC_SKIP_VERIFY=true` for testing. Ferry retries on the next attempt; no restart needed. |
 | Server log: *issuer did not match the issuer returned by provider* | `FERRY_OIDC_ISSUER` differs from the `issuer` in the discovery document (trailing slash, `/auth` prefix, `http` vs `https`, internal hostname). Copy it from the discovery JSON. For Keycloak set `KC_HOSTNAME`. |
 | "Couldn't complete sign-in … Check the client ID and secret" | Wrong client secret or ID, or the client isn't *confidential* while a secret is set (or the other way round). Regenerate the secret and paste it again. |

@@ -22,7 +22,7 @@
 | "Too many failed attempts" | Wait 15 minutes, or sign in from another network. |
 | No "Forgot your password?" link | Password reset needs email settings and `FERRY_PUBLIC_URL`. |
 | Single sign-on (Keycloak etc.) fails | The sign-in page shows the reason; see [Single sign-on → Troubleshooting](Single-Sign-On#troubleshooting). |
-| Email fails with "unencrypted connection" or a certificate error | For a local SMTP relay/proxy without TLS set `FERRY_SMTP_SECURITY=none`; for self-signed certificates `FERRY_SMTP_SKIP_VERIFY=true`. Test with **Admin → System → Send test email**, which shows the mail server's exact error. |
+| Email fails with "unencrypted connection" or a certificate error | For a local SMTP relay/proxy without TLS set `FERRY_SMTP_SECURITY=none`; for self-signed certificates `FERRY_SMTP_SKIP_VERIFY=true`. Change it in **Admin → Settings → Email** and test with **Send test email**, which shows the mail server's exact error. |
 
 ## Links and transfers
 
